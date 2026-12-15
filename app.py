@@ -29,7 +29,7 @@ with a:
     st.subheader('Top 10 products by units sold')
     top=products.head(10).copy()
     top['Product']=top.index+' | '+top.Description
-    st.bar_chart(top.set_index('Product').Units, horizontal=True, sort='-y')
+    st.bar_chart(top.set_index('Product').Units)
     share=top.Units.sum()/products.Units.sum()*100
     st.metric('Top 10 share of total units',f'{share:.2f}%')
     st.progress(share/100)
